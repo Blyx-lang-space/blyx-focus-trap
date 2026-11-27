@@ -1,0 +1,27 @@
+{
+  "focus_trap_start": {
+    "prefix": "focus_trap_start",
+    "body": "focus_trap_start()",
+    "description": "Focus Trap \u00b7 Cycle keyboard focus around a modal boundary and release focus on dismissal."
+  },
+  "focus_trap_step": {
+    "prefix": "focus_trap_step",
+    "body": "focus_trap_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Focus Trap \u00b7 Cycle keyboard focus around a modal boundary and release focus on dismissal."
+  },
+  "focus_trap_command": {
+    "prefix": "focus_trap_command",
+    "body": "focus_trap_command(${1:snapshot})",
+    "description": "Focus Trap \u00b7 Cycle keyboard focus around a modal boundary and release focus on dismissal."
+  },
+  "focus_trap_replay": {
+    "prefix": "focus_trap_replay",
+    "body": "focus_trap_replay(${1:events}, ${2:values})",
+    "description": "Focus Trap \u00b7 Cycle keyboard focus around a modal boundary and release focus on dismissal."
+  },
+  "Import focus_trap": {
+    "prefix": "use_focus_trap",
+    "body": "use vendor::focus_trap::focus_trap;",
+    "description": "Import the installed Focus Trap module"
+  }
+}

@@ -1,0 +1,38 @@
+use std::cli;
+use vendor::focus_trap::focus_trap;
+
+fn main() {
+    let mut state = focus_trap_start();
+    state = focus_trap_step(state, "modal", 3.0);
+    println!(focus_trap_command(state));
+    state = focus_trap_step(state, "forward", 2.0);
+    println!(focus_trap_command(state));
+    state = focus_trap_step(state, "back", 0.0);
+    println!(focus_trap_command(state));
+    state = focus_trap_step(state, "forward", 0.0);
+    println!(focus_trap_command(state));
+    state = focus_trap_step(state, "dismiss", 0.0);
+    println!(focus_trap_command(state));
+    println!(len(focus_trap_step([], "bad", 0.0)));
+    println!(focus_trap_command(focus_trap_step(focus_trap_start(), "unrecognized", 0.0)));
+    println!(len(focus_trap_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "modal");
+    events = args_push(events, "forward");
+    events = args_push(events, "back");
+    events = args_push(events, "forward");
+    events = args_push(events, "dismiss");
+    println!(focus_trap_command(focus_trap_replay(events, [3, 2, 0, 0, 0])));
+    let branch_0 = focus_trap_step([0, 0, 0], "modal", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && focus_trap_command(branch_0) == "store_focus_count");
+    let branch_1 = focus_trap_step([1, 1, 0], "forward", 0.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && focus_trap_command(branch_1) == "wrap_first");
+    let branch_2 = focus_trap_step([1, 2, 0], "forward", 0.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 2.0 && focus_trap_command(branch_2) == "advance_focus");
+    let branch_3 = focus_trap_step([1, 0, 0], "back", 0.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && focus_trap_command(branch_3) == "wrap_last");
+    let branch_4 = focus_trap_step([1, 2, 0], "back", 1.0);
+    println!(at(branch_4, 0) == 1.0 && at(branch_4, 1) == 2.0 && focus_trap_command(branch_4) == "retreat_focus");
+    let branch_5 = focus_trap_step([1, 0, 0], "dismiss", 0.0);
+    println!(at(branch_5, 0) == 0.0 && at(branch_5, 1) == 0.0 && focus_trap_command(branch_5) == "restore_origin");
+}

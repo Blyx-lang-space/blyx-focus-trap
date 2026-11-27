@@ -1,0 +1,28 @@
+{
+  "name": "blyx-focus-trap",
+  "displayName": "Focus Trap for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Cycle keyboard focus around a modal boundary and release focus on dismissal.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/focus_trap.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-focus-trap.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
