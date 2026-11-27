@@ -2,7 +2,7 @@
   "name": "blyx-focus-trap",
   "displayName": "Focus Trap for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Cycle keyboard focus around a modal boundary and release focus on dismissal.",
   "license": "MIT",
   "engines": {

@@ -2,7 +2,9 @@
 
 Cycle keyboard focus around a modal boundary and release focus on dismissal.
 
-Interactive software, games and device clients · framework · 0.1.1
+Interactive software, games and device clients · framework · 0.1.2
+
+Framework bird: Laughing kookaburra.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- modal 3 forward 2 back 0 forward 0 dismiss 0
 ## Try the published project
 
 ```sh
-nest demo focus_trap@0.1.1
+nest demo focus_trap@0.1.2
 blyxc native-run focus_trap-demo/main.blyx
 ```
 
-Install with `nest add focus_trap@0.1.1` and import `vendor::focus_trap::focus_trap`.
+Install with `nest add focus_trap@0.1.2` and import `vendor::focus_trap::focus_trap`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
