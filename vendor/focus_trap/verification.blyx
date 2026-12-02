@@ -1,0 +1,60 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use focus_trap;
+
+pub fn focus_trap_verify_install() -> i64 {
+    let mut state = focus_trap_start();
+    state = focus_trap_step(state, "modal", 3.0);
+    if (focus_trap_command(state)) != "store_focus_count" { return 1; }
+    state = focus_trap_step(state, "forward", 2.0);
+    if (focus_trap_command(state)) != "wrap_first" { return 2; }
+    state = focus_trap_step(state, "back", 0.0);
+    if (focus_trap_command(state)) != "wrap_last" { return 3; }
+    state = focus_trap_step(state, "forward", 0.0);
+    if (focus_trap_command(state)) != "advance_focus" { return 4; }
+    state = focus_trap_step(state, "dismiss", 0.0);
+    if (focus_trap_command(state)) != "restore_origin" { return 5; }
+    if (len(focus_trap_step([], "bad", 0.0))) != 0 { return 6; }
+    if (focus_trap_command(focus_trap_step(focus_trap_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(focus_trap_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "modal");
+    events = args_push(events, "forward");
+    events = args_push(events, "back");
+    events = args_push(events, "forward");
+    events = args_push(events, "dismiss");
+    if (focus_trap_command(focus_trap_replay(events, [3, 2, 0, 0, 0]))) != "restore_origin" { return 9; }
+    let branch_0 = focus_trap_step([0, 0, 0], "modal", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && focus_trap_command(branch_0) == "store_focus_count") != true { return 10; }
+    let branch_1 = focus_trap_step([1, 1, 0], "forward", 0.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && focus_trap_command(branch_1) == "wrap_first") != true { return 11; }
+    let branch_2 = focus_trap_step([1, 2, 0], "forward", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 2.0 && focus_trap_command(branch_2) == "advance_focus") != true { return 12; }
+    let branch_3 = focus_trap_step([1, 0, 0], "back", 0.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && focus_trap_command(branch_3) == "wrap_last") != true { return 13; }
+    let branch_4 = focus_trap_step([1, 2, 0], "back", 1.0);
+    if (at(branch_4, 0) == 1.0 && at(branch_4, 1) == 2.0 && focus_trap_command(branch_4) == "retreat_focus") != true { return 14; }
+    let branch_5 = focus_trap_step([1, 0, 0], "dismiss", 0.0);
+    if (at(branch_5, 0) == 0.0 && at(branch_5, 1) == 0.0 && focus_trap_command(branch_5) == "restore_origin") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn focus_trap_check_name(code: i64) -> str {
+    if code == 1 { return "modal 3.0: store_focus_count"; }
+    if code == 2 { return "forward 2.0: wrap_first"; }
+    if code == 3 { return "back 0.0: wrap_last"; }
+    if code == 4 { return "forward 0.0: advance_focus"; }
+    if code == 5 { return "dismiss 0.0: restore_origin"; }
+    if code == 6 { return "len(focus_trap_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "focus_trap_command(focus_trap_step(focus_trap_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(focus_trap_replay(args_new(), [1]))"; }
+    if code == 9 { return "focus_trap_command(focus_trap_replay(events, [3, 2, 0, 0, 0]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && focus_trap_command(branch_0) == \"store_focus_count\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && focus_trap_command(branch_1) == \"wrap_first\""; }
+    if code == 12 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 2.0 && focus_trap_command(branch_2) == \"advance_focus\""; }
+    if code == 13 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && focus_trap_command(branch_3) == \"wrap_last\""; }
+    if code == 14 { return "at(branch_4, 0) == 1.0 && at(branch_4, 1) == 2.0 && focus_trap_command(branch_4) == \"retreat_focus\""; }
+    if code == 15 { return "at(branch_5, 0) == 0.0 && at(branch_5, 1) == 0.0 && focus_trap_command(branch_5) == \"restore_origin\""; }
+    ""
+}
