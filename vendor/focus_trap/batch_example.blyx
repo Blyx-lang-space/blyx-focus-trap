@@ -1,0 +1,13 @@
+use std::cli;
+use focus_trap;
+use batch;
+
+fn main() {
+    let first = focus_trap_replay_chunk(focus_trap_start(), args_push(args_push(args_new(), "modal"), "unrecognized"), [3.0, 0]);
+    let checkpoint = focus_trap_resume(first);
+    let tail = focus_trap_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "forward"), "back"), "forward"), "dismiss"), [2.0, 0.0, 0.0, 0.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(focus_trap_command(checkpoint));
+    println!(focus_trap_command(focus_trap_resume(tail)));
+}
